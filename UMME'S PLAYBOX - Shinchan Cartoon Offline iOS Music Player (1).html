@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Umme's Playbox" />
+  <meta name="theme-color" content="#FFE02E" />
+  <link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" />
+  <link rel="icon" id="favicon" type="image/svg+xml" />
+  <title>UMME'S PLAYBOX 🖍️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Action Bastard Mode (Default Bright Shinchan Palette) */
+      --bg-paper: #FFFDF2;
+      --ink: #1E1E1E;
+      --primary: #FFD600;     /* Canary Yellow */
+      --secondary: #FF3B30;   /* Mischievous Red */
+      --accent: #00B4D8;      /* Sky Blue */
+      --chocobi: #4CD964;     /* Chocobi Green */
+      --card-bg: #FFFFFF;
+      --shadow-color: #1E1E1E;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 14px);
+    }
+
+    /* Soft Pastel Sleep Mode: Shiro Mode */
+    body.shiro-mode {
+      --bg-paper: #F2F9FF;
+      --primary: #BDE0FE;     /* Soft Baby Blue */
+      --secondary: #FFAFCC;   /* Soft Pastel Pink */
+      --accent: #A2D2FF;      /* Gentle Sky */
+      --chocobi: #B7E4C7;     /* Soft Mint */
+      --card-bg: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Fredoka', 'Nunito', 'Comic Sans MS', sans-serif;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Subtle Comic Halftone Dots Background */
+    .comic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(30, 30, 30, 0.08) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+
+    /* Chunky Comic Outlines & Hard Offset Shadows */
+    .comic-box {
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--shadow-color);
+      border-radius: 22px;
+    }
+
+    .comic-box-sm {
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--shadow-color);
+      border-radius: 16px;
+    }
+
+    .comic-btn {
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--shadow-color);
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+
+    .comic-btn:active {
+      transform: translate(2px, 2px) scale(0.95);
+      box-shadow: 1px 1px 0px var(--shadow-color);
+    }
+
+    .comic-pill {
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--shadow-color);
+    }
+
+    /* Safe Area Shell for iPhone 13 */
+    .app-shell {
+      padding-top: max(10px, var(--safe-top));
+      padding-bottom: max(12px, var(--safe-bottom));
+    }
+
+    /* Bouncing & Spinning Comic Vinyl Disc */
+    .vinyl-wrap {
+      animation: none;
+    }
+    .vinyl-wrap.playing {
+      animation: comicBounce 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes comicBounce {
+      0% { transform: translateY(0px) rotate(-2deg) scale(1); }
+      100% { transform: translateY(-4px) rotate(2deg) scale(1.03); }
+    }
+
+    .vinyl-disc {
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #2b2b2b 0px,
+          #2b2b2b 4px,
+          #1E1E1E 5px,
+          #1E1E1E 9px
+        );
+      animation: spinDisc 10s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Floating Chocobi Stickers in Background */
+    .float-sticker {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.28;
+      animation: floatGentle 6s ease-in-out infinite alternate;
+    }
+    @keyframes floatGentle {
+      0% { transform: translateY(0px) rotate(-8deg); }
+      100% { transform: translateY(-16px) rotate(12deg); }
+    }
+
+    /* Action Burst Pop */
+    .burst-badge {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 4px 10px;
+      background: var(--primary);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 12px;
+      animation: burstPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes burstPop {
+      0% { transform: translate(-50%, -50%) scale(0.4) rotate(-15deg); opacity: 1; }
+      60% { transform: translate(-50%, -110%) scale(1.15) rotate(8deg); opacity: 1; }
+      100% { transform: translate(-50%, -150%) scale(0.8) rotate(18deg); opacity: 0; }
+    }
+
+    /* Custom Comic Range Slider */
+    input[type="range"].comic-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].comic-range::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+    }
+    input[type="range"].comic-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 999px;
+      background: var(--secondary);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      margin-top: -8.5px;
+    }
+
+    /* Vertical Equalizer Sliders */
+    .eq-slider {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 30px;
+      height: 120px;
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: var(--ink);
+      border-radius: 999px;
+    }
+
+    /* Modal Slide-up */
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-animate {
+      animation: sheetUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Dancing Mini Equalizer Bars */
+    .mini-bar {
+      width: 3.5px;
+      background: var(--ink);
+      border-radius: 3px;
+      animation: miniDance 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes miniDance {
+      from { height: 5px; }
+      to { height: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Comic Halftone Background -->
+  <div class="comic-bg"></div>
+
+  <!-- Floating Chocobi Hexagon Biscuits & Crayon Doodles -->
+  <svg class="float-sticker top-14 -left-4 w-16 h-16" style="animation-delay: 0s;" viewBox="0 0 80 80">
+    <polygon points="40,5 70,22 70,58 40,75 10,58 10,22" fill="#4CD964" stroke="#1E1E1E" stroke-width="4"/>
+    <polygon points="40,18 46,32 61,33 49,43 53,58 40,50 27,58 31,43 19,33 34,32" fill="#FFD600" stroke="#1E1E1E" stroke-width="3"/>
+  </svg>
+  <svg class="float-sticker top-44 -right-5 w-14 h-14" style="animation-delay: 1.5s;" viewBox="0 0 80 80">
+    <polygon points="40,5 70,22 70,58 40,75 10,58 10,22" fill="#FF3B30" stroke="#1E1E1E" stroke-width="4"/>
+    <circle cx="40" cy="40" r="14" fill="#FFD600" stroke="#1E1E1E" stroke-width="3"/>
+  </svg>
+  <svg class="float-sticker bottom-24 -left-3 w-12 h-12" style="animation-delay: 0.8s;" viewBox="0 0 80 80">
+    <polygon points="40,5 70,22 70,58 40,75 10,58 10,22" fill="#00B4D8" stroke="#1E1E1E" stroke-width="4"/>
+    <polygon points="40,18 46,32 61,33 49,43 53,58 40,50 27,58 31,43 19,33 34,32" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="3"/>
+  </svg>
+
+  <!-- Main App Shell (iPhone 13 Optimized) -->
+  <div class="app-shell relative z-10 h-full w-full max-w-[440px] mx-auto flex flex-col px-3.5 overflow-hidden">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between gap-2 pb-2.5 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Cheeky Shinchan-Inspired Cartoon Mascot Sticker SVG -->
+        <div id="mascotSticker" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 comic-btn" style="background: var(--primary);" title="Tap for a comic surprise!">
+          <svg class="w-10 h-10" viewBox="0 0 64 64">
+            <!-- Hair -->
+            <path d="M12 28 C12 10, 52 10, 52 28 Z" fill="#1E1E1E"/>
+            <!-- Face (Chubby cheek silhouette) -->
+            <path d="M14 26 Q10 42 18 50 Q32 58 46 50 Q56 44 50 26 Z" fill="#FFE0BD" stroke="#1E1E1E" stroke-width="3"/>
+            <!-- Thick Iconic Eyebrows -->
+            <path d="M17 24 Q23 19 29 24" fill="none" stroke="#1E1E1E" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M35 24 Q41 19 47 24" fill="none" stroke="#1E1E1E" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Eyes -->
+            <circle cx="24" cy="33" r="3.5" fill="#1E1E1E"/>
+            <circle cx="40" cy="33" r="3.5" fill="#1E1E1E"/>
+            <circle cx="25" cy="32" r="1.1" fill="#FFFFFF"/>
+            <circle cx="41" cy="32" r="1.1" fill="#FFFFFF"/>
+            <!-- Cheeky Blush -->
+            <ellipse cx="18" cy="40" rx="4" ry="2.5" fill="#FF8FA3" opacity="0.8"/>
+            <ellipse cx="46" cy="40" rx="4" ry="2.5" fill="#FF8FA3" opacity="0.8"/>
+            <!-- Smile -->
+            <path d="M26 42 Q32 48 38 42" fill="none" stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <button id="editTitleBtn" class="text-left block w-full">
+            <h1 id="appTitleDisplay" class="text-[17px] font-black tracking-tight leading-none truncate">UMME'S PLAYBOX 🖍️</h1>
+          </button>
+          <p class="text-[11px] font-bold text-[#1E1E1E]/75 mt-1 truncate">
+            Umme's Playlist • Zero Net Needed
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Shiro / Action Bastard Mode Toggle -->
+        <button id="modeToggleBtn" title="Switch Shiro / Action Mode" class="comic-btn px-2 py-1.5 rounded-xl flex items-center gap-1 text-[10px] font-extrabold" style="background: #FFFFFF;">
+          <!-- Cute White Puppy (Shiro) SVG -->
+          <svg class="w-4 h-4" viewBox="0 0 32 32">
+            <ellipse cx="9" cy="18" rx="4" ry="6" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="2.2"/>
+            <ellipse cx="23" cy="18" rx="4" ry="6" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="2.2"/>
+            <circle cx="16" cy="17" r="8" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="2.2"/>
+            <circle cx="13" cy="16" r="1.4" fill="#1E1E1E"/>
+            <circle cx="19" cy="16" r="1.4" fill="#1E1E1E"/>
+            <circle cx="16" cy="19" r="1.6" fill="#1E1E1E"/>
+          </svg>
+          <span id="modeLabel">ACTION</span>
+        </button>
+
+        <!-- iOS Install Guide Button -->
+        <button id="installBtn" title="Add to iPhone 13" class="comic-btn p-2 rounded-xl" style="background: var(--accent);">
+          <svg class="w-4 h-4 text-[#1E1E1E]" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- PLAYLIST TABS -->
+    <div class="grid grid-cols-2 gap-2.5 mb-2.5 shrink-0">
+      <button id="tabVibes" class="comic-btn py-2 px-2 rounded-2xl text-[12px] font-black flex items-center justify-center gap-1" style="background: var(--primary);">
+        ⚡ Daily Vibes <span id="countVibes" class="text-[10px] opacity-80">(18)</span>
+      </button>
+      <button id="tabDua" class="comic-btn py-2 px-2 rounded-2xl text-[12px] font-black flex items-center justify-center gap-1" style="background: #FFFFFF;">
+        🌙 Morning Dua <span id="countDua" class="text-[10px] opacity-80">(7)</span>
+      </button>
+    </div>
+
+    <!-- NOW PLAYING COMIC CARD -->
+    <section class="comic-box p-3.5 mb-2.5 shrink-0 relative overflow-hidden" style="background: var(--card-bg);">
+      <!-- Live Cartoon Visualizer Canvas Strip -->
+      <div class="w-full h-[54px] rounded-xl border-2 border-[#1E1E1E] overflow-hidden mb-3 relative" style="background: var(--bg-paper);">
+        <canvas id="vizCanvas" class="w-full h-full block"></canvas>
+        <button id="vizModeBtn" class="absolute top-1.5 right-1.5 comic-pill px-2 py-0.5 rounded-lg text-[9px] font-black uppercase" style="background: var(--primary);">
+          Chocobi Bars
+        </button>
+        <span id="demoToneTag" class="hidden absolute top-1.5 left-1.5 comic-pill px-2 py-0.5 rounded-lg text-[9px] font-black" style="background: var(--chocobi);">
+          🎵 Synth Preview
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3.5">
+        <!-- Bouncing Vinyl Disc -->
+        <div id="vinylWrap" class="vinyl-wrap shrink-0">
+          <div id="vinylDisc" class="vinyl-disc w-[78px] h-[78px] rounded-full flex items-center justify-center relative">
+            <div class="w-9 h-9 rounded-full border-2 border-[#1E1E1E] flex items-center justify-center text-lg" style="background: var(--primary);">
+              <span id="discIcon">🖍️</span>
+            </div>
+            <div class="w-2.5 h-2.5 rounded-full bg-white border-2 border-[#1E1E1E] absolute"></div>
+          </div>
+        </div>
+
+        <!-- Track Info & Scrub -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span id="statusPill" class="comic-pill px-2 py-0.5 rounded-full text-[9px] font-black uppercase" style="background: var(--accent);">
+              Ready
+            </span>
+            <span id="slowedPill" class="hidden comic-pill px-2 py-0.5 rounded-full text-[9px] font-black uppercase" style="background: var(--secondary); color: #FFF;">
+              Slowed 0.85x
+            </span>
+            <span id="sleepPill" class="hidden comic-pill px-2 py-0.5 rounded-full text-[9px] font-black" style="background: var(--chocobi);">
+              ⏱ 10m
+            </span>
+          </div>
+          <h2 id="nowTitle" class="text-[15px] font-black leading-tight truncate">Tu Hai Maya</h2>
+          <p id="nowArtist" class="text-[11px] font-bold text-[#1E1E1E]/65 truncate">Shreya Ghoshal, Ajay-Atul</p>
+
+          <div class="mt-2">
+            <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" class="comic-range w-full" />
+            <div class="flex justify-between text-[10px] font-extrabold text-[#1E1E1E]/65 mt-0.5">
+              <span id="curTime">0:00</span>
+              <span id="totTime">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="flex items-center justify-between mt-3 pt-2.5 border-t-2 border-dashed border-[#1E1E1E]/25">
+        <button id="shuffleBtn" title="Shuffle" class="comic-btn w-9 h-9 rounded-xl flex items-center justify-center bg-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+        </button>
+
+        <button id="prevBtn" title="Previous" class="comic-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-white">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+
+        <button id="playPauseBtn" title="Play / Pause" class="comic-btn w-14 h-14 rounded-full flex items-center justify-center text-white" style="background: var(--secondary);">
+          <svg id="playIcon" class="w-8 h-8 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" class="w-8 h-8 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+
+        <button id="nextBtn" title="Next" class="comic-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-white">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+
+        <button id="repeatBtn" title="Repeat" class="comic-btn relative w-9 h-9 rounded-xl flex items-center justify-center bg-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/>
+          </svg>
+          <span id="repeatDot" class="hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#FF3B30] text-white text-[8px] font-black flex items-center justify-center border border-[#1E1E1E]">1</span>
+        </button>
+      </div>
+
+      <!-- Audio Lab Quick Row -->
+      <div class="grid grid-cols-3 gap-2 mt-2.5">
+        <button id="audioLabBtn" class="comic-btn py-1.5 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1" style="background: var(--primary);">
+          🎛️ Audio Lab
+        </button>
+        <button id="slowedBtn" class="comic-btn py-1.5 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 bg-white">
+          🐌 Slowed
+        </button>
+        <button id="addTrackBtn" class="comic-btn py-1.5 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1" style="background: var(--chocobi);">
+          ➕ Song
+        </button>
+      </div>
+    </section>
+
+    <!-- BULK IMPORT BUTTON -->
+    <div class="flex items-center gap-2 mb-2 shrink-0">
+      <button id="bulkImportBtn" class="comic-btn flex-1 py-2.5 px-3 rounded-2xl text-[12px] font-black flex items-center justify-center gap-2" style="background: var(--accent);">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        Import MP3/M4A (Save Offline Forever)
+      </button>
+      <input id="bulkFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" multiple class="hidden" />
+      <input id="singleFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" class="hidden" />
+    </div>
+
+    <!-- QUEUE HEADER -->
+    <div class="flex items-center justify-between px-1 mb-1.5 shrink-0 text-[10px] font-black uppercase tracking-wider text-[#1E1E1E]/70">
+      <span id="queueHeaderText">Daily Vibes Queue</span>
+      <span id="offlineCountText">0 Saved Offline</span>
+    </div>
+
+    <!-- SCROLLABLE SONG LIST -->
+    <main id="trackList" class="flex-1 overflow-y-auto custom-scroll space-y-2 pb-4 pr-0.5"></main>
+  </div>
+
+  <!-- MODAL: FUNKY AUDIO LAB (EQ + SLEEP TIMER + SLOWED/REVERB) -->
+  <div id="audioLabModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end justify-center">
+    <div class="comic-box sheet-animate w-full max-w-[440px] rounded-b-none rounded-t-[28px] p-4 pb-8" style="background: var(--bg-paper);">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-base font-black">🎛️ Funky Audio Lab</h3>
+          <p class="text-[11px] font-bold opacity-70">5-Band Cartoon EQ & Sleep Timer</p>
+        </div>
+        <button data-close="audioLabModal" class="comic-btn w-8 h-8 rounded-full bg-white font-black flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- 5-Band EQ -->
+      <div class="comic-box-sm p-3 mb-3 bg-white">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-black">5-Band Equalizer</span>
+          <button id="eqResetBtn" class="comic-pill px-2 py-0.5 rounded-lg text-[10px] font-black" style="background: var(--primary);">Flat</button>
+        </div>
+        <div class="grid grid-cols-5 gap-1 text-center">
+          <div class="flex flex-col items-center gap-1">
+            <span id="eqVal0" class="text-[10px] font-black">0</span>
+            <input type="range" min="-12" max="12" value="0" step="1" data-band="0" class="comic-range eq-slider eq-band" />
+            <span class="text-[10px] font-extrabold">Bass</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span id="eqVal1" class="text-[10px] font-black">0</span>
+            <input type="range" min="-12" max="12" value="0" step="1" data-band="1" class="comic-range eq-slider eq-band" />
+            <span class="text-[10px] font-extrabold">Punch</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span id="eqVal2" class="text-[10px] font-black">0</span>
+            <input type="range" min="-12" max="12" value="0" step="1" data-band="2" class="comic-range eq-slider eq-band" />
+            <span class="text-[10px] font-extrabold">Mid</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span id="eqVal3" class="text-[10px] font-black">0</span>
+            <input type="range" min="-12" max="12" value="0" step="1" data-band="3" class="comic-range eq-slider eq-band" />
+            <span class="text-[10px] font-extrabold">Clarity</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span id="eqVal4" class="text-[10px] font-black">0</span>
+            <input type="range" min="-12" max="12" value="0" step="1" data-band="4" class="comic-range eq-slider eq-band" />
+            <span class="text-[10px] font-extrabold">Sparkle</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sleep Timer -->
+      <div class="comic-box-sm p-3 bg-white">
+        <span class="text-xs font-black block mb-2">⏱ Sleep Timer</span>
+        <div class="grid grid-cols-5 gap-1.5">
+          <button data-sleep="10" class="sleep-opt comic-btn py-2 rounded-xl text-[11px] font-black bg-white">10m</button>
+          <button data-sleep="20" class="sleep-opt comic-btn py-2 rounded-xl text-[11px] font-black bg-white">20m</button>
+          <button data-sleep="30" class="sleep-opt comic-btn py-2 rounded-xl text-[11px] font-black bg-white">30m</button>
+          <button data-sleep="60" class="sleep-opt comic-btn py-2 rounded-xl text-[11px] font-black bg-white">60m</button>
+          <button data-sleep="off" class="sleep-opt comic-btn py-2 rounded-xl text-[11px] font-black text-white" style="background: var(--secondary);">Off</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NEW TRACK -->
+  <div id="addTrackModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end justify-center">
+    <div class="comic-box sheet-animate w-full max-w-[440px] rounded-b-none rounded-t-[28px] p-4 pb-8" style="background: var(--bg-paper);">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-black">➕ Add Custom Song</h3>
+        <button data-close="addTrackModal" class="comic-btn w-8 h-8 rounded-full bg-white font-black flex items-center justify-center">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="text-[11px] font-black uppercase">Song Title</label>
+          <input id="newTitleInput" type="text" placeholder="e.g., My Favorite Tune" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-white border-2 border-[#1E1E1E] text-sm font-bold outline-none" />
+        </div>
+        <div>
+          <label class="text-[11px] font-black uppercase">Artist / Note</label>
+          <input id="newArtistInput" type="text" placeholder="e.g., Madeh / Vibes" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-white border-2 border-[#1E1E1E] text-sm font-bold outline-none" />
+        </div>
+        <button id="saveTrackBtn" class="comic-btn w-full py-3 rounded-2xl text-sm font-black" style="background: var(--chocobi);">Add to Active Playlist!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT TITLE -->
+  <div id="titleModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center px-5">
+    <div class="comic-box w-full max-w-[360px] p-4" style="background: var(--bg-paper);">
+      <h3 class="text-base font-black mb-1">🖍️ Customize Playbox Name</h3>
+      <p class="text-xs font-bold opacity-70 mb-3">Give your funky music app any name!</p>
+      <input id="customTitleInput" type="text" maxlength="26" class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-[#1E1E1E] text-sm font-bold outline-none mb-3" />
+      <div class="flex gap-2">
+        <button data-close="titleModal" class="comic-btn flex-1 py-2.5 rounded-xl bg-white text-xs font-black">Cancel</button>
+        <button id="saveTitleBtn" class="comic-btn flex-1 py-2.5 rounded-xl text-xs font-black" style="background: var(--primary);">Save!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: iPhone 13 PWA INSTALL GUIDE -->
+  <div id="installModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end justify-center">
+    <div class="comic-box sheet-animate w-full max-w-[440px] rounded-b-none rounded-t-[28px] p-4 pb-8" style="background: var(--bg-paper);">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-black">📱 Add to iPhone 13 Home Screen</h3>
+        <button data-close="installModal" class="comic-btn w-8 h-8 rounded-full bg-white font-black flex items-center justify-center">✕</button>
+      </div>
+      <!-- Custom App Icon Preview -->
+      <div class="comic-box-sm p-3 mb-2.5 flex items-center gap-3" style="background: #FFF9D6;">
+        <img id="iconPreviewImg" alt="Umme's Playbox Home Screen Icon" class="w-16 h-16 rounded-2xl shrink-0 border-2 border-[#111111] shadow-[3px_3px_0px_#111111]" />
+        <div class="min-w-0">
+          <p class="text-xs font-black">Your Custom iPhone Icon</p>
+          <p class="text-[11px] font-bold opacity-80 leading-snug">Canary yellow comic vinyl + mint Chocobi star sticker — no screenshot fallback!</p>
+        </div>
+      </div>
+      <div class="space-y-2.5 text-xs font-bold">
+        <div class="comic-box-sm p-3 bg-white">
+          <p class="font-black text-sm mb-0.5">1. Open in Safari</p>
+          <p class="opacity-80">Tap the <strong>Share</strong> icon (square with arrow up) at the bottom.</p>
+        </div>
+        <div class="comic-box-sm p-3 bg-white">
+          <p class="font-black text-sm mb-0.5">2. Add to Home Screen</p>
+          <p class="opacity-80">Scroll down & tap <strong>"Add to Home Screen"</strong>. Boom! Full-screen cartoon app!</p>
+        </div>
+        <div class="comic-box-sm p-3" style="background: var(--chocobi);">
+          <p class="font-black text-sm mb-0.5">3. Zero Net Needed!</p>
+          <p class="opacity-90">Tap <strong>"Link MP3"</strong> on any song or <strong>"Import MP3/M4A"</strong> to save songs from your iPhone Files app inside IndexedDB forever.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] comic-box-sm px-4 py-2 text-xs font-black whitespace-nowrap" style="background: var(--primary);"></div>
+
+  <!-- AUDIO ENGINE -->
+  <audio id="audioEngine" playsinline preload="auto"></audio>
+
+  <script>
+    /* ============================================================
+       1. EXACT PRE-LOADED PLAYLISTS
+    ============================================================ */
+    const DEFAULT_PLAYLISTS = {
+      vibes: {
+        name: "Daily Vibes",
+        icon: "🖍️",
+        tracks: [
+          { id: "v1", title: "Tu Hai Maya", artist: "Shreya Ghoshal, Ajay-Atul" },
+          { id: "v2", title: "Squad Vibes: Allo Allo (Cover Balti)", artist: "Squad Vibes" },
+          { id: "v3", title: "Mere Mehboob", artist: "Daily Vibes" },
+          { id: "v4", title: "We Don't Talk Anymore", artist: "Charlie Puth" },
+          { id: "v5", title: "Taare (Farak)", artist: "Farak" },
+          { id: "v6", title: "Othaiyadi Pathayila", artist: "Anirudh Ravichander" },
+          { id: "v7", title: "Manohari", artist: "Baahubali" },
+          { id: "v8", title: "Closer", artist: "The Chainsmokers" },
+          { id: "v9", title: "Alvida Alvida", artist: "Dar-e-Nijat" },
+          { id: "v10", title: "Ram Chahe Leela", artist: "Daily Vibes" },
+          { id: "v11", title: "Zeher", artist: "Daily Vibes" },
+          { id: "v12", title: "Dusk Till Dawn", artist: "Zayn" },
+          { id: "v13", title: "Mehbooba Mehbooba (DVRGESH Remix)", artist: "DVRGESH Remix" },
+          { id: "v14", title: "Amr Diab - Qusad Einy", artist: "Amr Diab" },
+          { id: "v15", title: "Bismil", artist: "Haider" },
+          { id: "v16", title: "Sab Ko Sab Nahi Milta (Lo-fi Slowed + Reverb)", artist: "Lo-fi Vibes" },
+          { id: "v17", title: "Hook Up Song", artist: "Student of the Year 2" },
+          { id: "v18", title: "Osad Einy - Amr Diab", artist: "Amr Diab" }
+        ]
+      },
+      dua: {
+        name: "Morning Dua & Madeh",
+        icon: "🌙",
+        tracks: [
+          { id: "d1", title: "Ilteja Ae Fakhredi Maula Tumpe Lakho Salaam", artist: "Sayedi Fakhruddin" },
+          { id: "d2", title: "Madad Madad Madeh", artist: "Arabic Yemani Madeh - Tune" },
+          { id: "d3", title: "Minnat Karo Inayat", artist: "Instrumental Madeh - Hamza D" },
+          { id: "d4", title: "Ye Saifulhuda Sheh Ki Hum Madeh Sunayenge", artist: "Instrumental Tune" },
+          { id: "d5", title: "Ya Aalo Taaha Ridaa", artist: "Instrumental Tune" },
+          { id: "d6", title: "Ae Maula Teri Ek Nigha-e-Karam", artist: "Tune" },
+          { id: "d7", title: "Aqa Moula Par Hamara Jaane Dil Qurbaan", artist: "Instrumental Tune" }
+        ]
+      }
+    };
+
+    /* ============================================================
+       2. INDEXEDDB OFFLINE AUDIO VAULT
+    ============================================================ */
+    const DB_NAME = "UmmePlayboxDB";
+    const STORE_AUDIO = "audioFiles";
+    let db = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_AUDIO)) {
+            d.createObjectStore(STORE_AUDIO, { keyPath: "trackId" });
+          }
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function saveAudioBlob(trackId, blob, fileName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_AUDIO, "readwrite");
+        tx.objectStore(STORE_AUDIO).put({ trackId, blob, fileName });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getAudioBlob(trackId) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(null);
+        const tx = db.transaction(STORE_AUDIO, "readonly");
+        const req = tx.objectStore(STORE_AUDIO).get(trackId);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function getAllSavedIds() {
+      return new Promise((resolve) => {
+        if (!db) return resolve(new Set());
+        const tx = db.transaction(STORE_AUDIO, "readonly");
+        const req = tx.objectStore(STORE_AUDIO).getAllKeys();
+        req.onsuccess = () => resolve(new Set(req.result || []));
+        req.onerror = () => resolve(new Set());
+      });
+    }
+
+    /* ============================================================
+       3. STATE & ELEMENTS
+    ============================================================ */
+    let playlists = JSON.parse(localStorage.getItem("umme_playlists")) || DEFAULT_PLAYLISTS;
+    let activeKey = localStorage.getItem("umme_active_pl") || "vibes";
+    let currentIdx = 0;
+    let savedIds = new Set();
+    let currentObjURL = null;
+    let pendingLinkId = null;
+
+    let isPlaying = false;
+    let isShuffle = false;
+    let repeatMode = "all"; // all | one | off
+    let isSlowed = false;
+    let isShiroMode = false;
+    let vizMode = 0;
+    const VIZ_MODES = ["Chocobi Bars", "Crayon Wave", "Action Burst"];
+
+    let sleepTimer = null;
+    let sleepEndTime = null;
+
+    // Gentle Demo Synth Beat Fallback (only plays when MP3 isn't linked yet)
+    let demoBeatInterval = null;
+    let isDemoPlaying = false;
+
+    // Web Audio API
+    let audioCtx = null;
+    let analyser = null;
+    let sourceNode = null;
+    let eqFilters = [];
+    const EQ_FREQS = [60, 230, 910, 3600, 14000];
+
+    const audio = document.getElementById("audioEngine");
+
+    /* ============================================================
+       4. COMIC ACTION BURST & TOAST HELPERS
+    ============================================================ */
+    const BURST_WORDS = ["BOOM!", "YAY!", "VIBE!", "OH YEAH!", "★", "♪", "♫"];
+    function spawnBurst(x, y, text) {
+      const el = document.createElement("div");
+      el.className = "burst-badge";
+      el.textContent = text || BURST_WORDS[Math.floor(Math.random() * BURST_WORDS.length)];
+      el.style.left = (x || window.innerWidth / 2) + "px";
+      el.style.top = (y || window.innerHeight * 0.4) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 750);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function fmtTime(sec) {
+      if (!sec || isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function persistPlaylists() {
+      localStorage.setItem("umme_playlists", JSON.stringify(playlists));
+    }
+
+    /* ============================================================
+       5. WEB AUDIO API (EQ + ANALYSER + DEMO SYNTH BEAT)
+    ============================================================ */
+    function initWebAudio() {
+      if (audioCtx) {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      sourceNode = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+
+      eqFilters = EQ_FREQS.map((freq, i) => {
+        const f = audioCtx.createBiquadFilter();
+        f.type = i === 0 ? "lowshelf" : i === 4 ? "highshelf" : "peaking";
+        f.frequency.value = freq;
+        f.gain.value = 0;
+        return f;
+      });
+
+      let prev = sourceNode;
+      eqFilters.forEach((f) => { prev.connect(f); prev = f; });
+      prev.connect(analyser);
+      analyser.connect(audioCtx.destination);
+    }
+
+    function startDemoSynthBeat() {
+      stopDemoSynthBeat();
+      initWebAudio();
+      isDemoPlaying = true;
+      isPlaying = true;
+      document.getElementById("demoToneTag").classList.remove("hidden");
+      setPlayingUI(true);
+
+      const notes = [261.63, 329.63, 392.00, 329.63, 440.00, 392.00, 329.63, 293.66];
+      let step = 0;
+      const playBeep = () => {
+        if (!isDemoPlaying || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = notes[step % notes.length] * (isSlowed ? 0.85 : 1);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.36);
+        step++;
+      };
+      playBeep();
+      demoBeatInterval = setInterval(playBeep, isSlowed ? 580 : 440);
+      showToast("Preview synth playing! Tap 'Link MP3' for real audio.");
+    }
+
+    function stopDemoSynthBeat() {
+      isDemoPlaying = false;
+      clearInterval(demoBeatInterval);
+      demoBeatInterval = null;
+      document.getElementById("demoToneTag").classList.add("hidden");
+    }
+
+    /* ============================================================
+       6. PLAYBACK & MEDIA SESSION
+    ============================================================ */
+    function setPlayingUI(playing) {
+      document.getElementById("playIcon").classList.toggle("hidden", playing);
+      document.getElementById("pauseIcon").classList.toggle("hidden", !playing);
+      document.getElementById("vinylDisc").classList.toggle("playing", playing);
+      document.getElementById("vinylWrap").classList.toggle("playing", playing);
+      renderList();
+    }
+
+    function updateMediaSession(track) {
+      if (!("mediaSession" in navigator) || !track) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.title,
+          artist: track.artist,
+          album: "UMME'S PLAYBOX"
+        });
+        navigator.mediaSession.setActionHandler("play", () => playCurrent());
+        navigator.mediaSession.setActionHandler("pause", () => pauseAll());
+        navigator.mediaSession.setActionHandler("previoustrack", () => prevTrack());
+        navigator.mediaSession.setActionHandler("nexttrack", () => nextTrack());
+      } catch (e) {}
+    }
+
+    async function loadTrack(index, autoPlay = false) {
+      stopDemoSynthBeat();
+      const tracks = playlists[activeKey].tracks;
+      if (!tracks.length) return;
+      currentIdx = (index + tracks.length) % tracks.length;
+      const track = tracks[currentIdx];
+
+      document.getElementById("nowTitle").textContent = track.title;
+      document.getElementById("nowArtist").textContent = track.artist;
+
+      const pill = document.getElementById("statusPill");
+      if (savedIds.has(track.id)) {
+        pill.textContent = "Offline Ready";
+        pill.style.background = "var(--chocobi)";
+      } else {
+        pill.textContent = "Link MP3";
+        pill.style.background = "var(--accent)";
+      }
+
+      if (currentObjURL) {
+        URL.revokeObjectURL(currentObjURL);
+        currentObjURL = null;
+      }
+
+      const blob = await getAudioBlob(track.id);
+      if (blob) {
+        currentObjURL = URL.createObjectURL(blob);
+        audio.src = currentObjURL;
+        audio.playbackRate = isSlowed ? 0.85 : 1.0;
+        updateMediaSession(track);
+        if (autoPlay) playCurrent();
+      } else {
+        audio.removeAttribute("src");
+        isPlaying = false;
+        setPlayingUI(false);
+        document.getElementById("curTime").textContent = "0:00";
+        document.getElementById("totTime").textContent = "0:00";
+        document.getElementById("seekBar").value = 0;
+        if (autoPlay) startDemoSynthBeat();
+      }
+      renderList();
+    }
+
+    async function playCurrent() {
+      const track = playlists[activeKey].tracks[currentIdx];
+      if (!track) return;
+      if (!audio.src) {
+        startDemoSynthBeat();
+        return;
+      }
+      stopDemoSynthBeat();
+      initWebAudio();
+      try {
+        await audio.play();
+        isPlaying = true;
+        setPlayingUI(true);
+      } catch (e) {
+        showToast("Tap Play again to start!");
+      }
+    }
+
+    function pauseAll() {
+      stopDemoSynthBeat();
+      audio.pause();
+      isPlaying = false;
+      setPlayingUI(false);
+    }
+
+    function nextTrack() {
+      const tracks = playlists[activeKey].tracks;
+      if (!tracks.length) return;
+      if (repeatMode === "one" && audio.src) {
+        audio.currentTime = 0;
+        playCurrent();
+        return;
+      }
+      if (isShuffle && tracks.length > 1) {
+        let r = currentIdx;
+        while (r === currentIdx) r = Math.floor(Math.random() * tracks.length);
+        loadTrack(r, true);
+      } else {
+        loadTrack(currentIdx + 1, true);
+      }
+    }
+
+    function prevTrack() {
+      if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+      loadTrack(currentIdx - 1, true);
+    }
+
+    audio.addEventListener("ended", () => nextTrack());
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      document.getElementById("seekBar").value = (audio.currentTime / audio.duration) * 100;
+      document.getElementById("curTime").textContent = fmtTime(audio.currentTime);
+      document.getElementById("totTime").textContent = fmtTime(audio.duration);
+    });
+    document.getElementById("seekBar").addEventListener("input", (e) => {
+      if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration;
+    });
+
+    /* ============================================================
+       7. RENDER PLAYLIST & TABS
+    ============================================================ */
+    function updateTabsUI() {
+      const tv = document.getElementById("tabVibes");
+      const td = document.getElementById("tabDua");
+      tv.style.background = activeKey === "vibes" ? "var(--primary)" : "#FFFFFF";
+      td.style.background = activeKey === "dua" ? "var(--primary)" : "#FFFFFF";
+      document.getElementById("countVibes").textContent = `(${playlists.vibes.tracks.length})`;
+      document.getElementById("countDua").textContent = `(${playlists.dua.tracks.length})`;
+      document.getElementById("queueHeaderText").textContent = `${playlists[activeKey].name} Queue`;
+      document.getElementById("discIcon").textContent = playlists[activeKey].icon;
+    }
+
+    function renderList() {
+      const list = document.getElementById("trackList");
+      const tracks = playlists[activeKey].tracks;
+      const savedCount = tracks.filter((t) => savedIds.has(t.id)).length;
+      document.getElementById("offlineCountText").textContent = `${savedCount}/${tracks.length} Saved Offline`;
+
+      list.innerHTML = "";
+      tracks.forEach((track, idx) => {
+        const active = idx === currentIdx;
+        const saved = savedIds.has(track.id);
+        const card = document.createElement("div");
+        card.className = "comic-box-sm flex items-center gap-2.5 p-2.5 cursor-pointer transition-transform active:scale-[0.98]";
+        card.style.background = active ? "var(--primary)" : "#FFFFFF";
+
+        card.innerHTML = `
+          <div class="w-8 h-8 rounded-xl border-2 border-[#1E1E1E] flex items-center justify-center text-xs font-black shrink-0 bg-white">
+            ${active && isPlaying ? `<div class="flex items-end gap-[2px] h-4"><div class="mini-bar"></div><div class="mini-bar" style="animation-delay:.18s"></div><div class="mini-bar" style="animation-delay:.32s"></div></div>` : idx + 1}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[13px] font-black truncate">${track.title}</p>
+            <p class="text-[11px] font-bold opacity-70 truncate">${track.artist}</p>
+          </div>
+          <button data-link-id="${track.id}" class="comic-btn shrink-0 px-2.5 py-1.5 rounded-xl text-[10px] font-black" style="background: ${saved ? "var(--chocobi)" : "var(--accent)"};">
+            ${saved ? "✓ Offline" : "Link MP3"}
+          </button>
+        `;
+
+        card.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-link-id]");
+          if (btn) {
+            e.stopPropagation();
+            pendingLinkId = btn.getAttribute("data-link-id");
+            document.getElementById("singleFileInput").click();
+            return;
+          }
+          spawnBurst(e.clientX, e.clientY);
+          loadTrack(idx, true);
+        });
+        list.appendChild(card);
+      });
+    }
+
+    /* ============================================================
+       8. FILE IMPORT (SINGLE + BULK)
+    ============================================================ */
+    document.getElementById("singleFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file || !pendingLinkId) return;
+      await saveAudioBlob(pendingLinkId, file, file.name);
+      savedIds.add(pendingLinkId);
+      showToast(`Saved offline: ${file.name} 🎉`);
+      const cur = playlists[activeKey].tracks[currentIdx];
+      if (cur && cur.id === pendingLinkId) await loadTrack(currentIdx, true);
+      else renderList();
+      pendingLinkId = null;
+    });
+
+    document.getElementById("bulkImportBtn").addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, "YAY!");
+      document.getElementById("bulkFileInput").click();
+    });
+
+    document.getElementById("bulkFileInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!files.length) return;
+      const tracks = playlists[activeKey].tracks;
+      let count = 0;
+      for (const file of files) {
+        const clean = file.name.replace(/\.[^/.]+$/, "").toLowerCase();
+        const match = tracks.find(
+          (t) => !savedIds.has(t.id) && (clean.includes(t.title.toLowerCase().slice(0, 7)) || t.title.toLowerCase().includes(clean.slice(0, 7)))
+        );
+        if (match) {
+          await saveAudioBlob(match.id, file, file.name);
+          savedIds.add(match.id);
+        } else {
+          const id = "imp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+          tracks.push({ id, title: file.name.replace(/\.[^/.]+$/, ""), artist: "Saved Offline" });
+          await saveAudioBlob(id, file, file.name);
+          savedIds.add(id);
+        }
+        count++;
+      }
+      persistPlaylists();
+      updateTabsUI();
+      renderList();
+      showToast(`Saved ${count} songs offline! BOOM! 💥`);
+    });
+
+    /* ============================================================
+       9. 3-MODE FUNKY CARTOON VISUALIZER
+    ============================================================ */
+    const canvas = document.getElementById("vizCanvas");
+    const vctx = canvas.getContext("2d");
+    function resizeViz() {
+      canvas.width = canvas.offsetWidth || 360;
+      canvas.height = canvas.offsetHeight || 54;
+    }
+    window.addEventListener("resize", resizeViz);
+
+    function drawViz() {
+      requestAnimationFrame(drawViz);
+      const w = canvas.width, h = canvas.height;
+      vctx.clearRect(0, 0, w, h);
+      const t = performance.now() * 0.004;
+      let data = new Uint8Array(24);
+      if (analyser && isPlaying && !isDemoPlaying) {
+        analyser.getByteFrequencyData(data);
+      } else {
+        for (let i = 0; i < data.length; i++) {
+          data[i] = isPlaying ? 90 + Math.sin(t * 2 + i * 0.6) * 70 : 25 + Math.sin(t + i * 0.4) * 18;
+        }
+      }
+
+      const palette = isShiroMode
+        ? ["#BDE0FE", "#FFAFCC", "#B7E4C7", "#A2D2FF"]
+        : ["#FFD600", "#FF3B30", "#00B4D8", "#4CD964"];
+
+      if (vizMode === 0) {
+        // Chocobi Bars
+        const bars = 20;
+        const bw = (w / bars) - 4;
+        for (let i = 0; i < bars; i++) {
+          const val = (data[i % data.length] / 255) * (h - 10) + 5;
+          vctx.fillStyle = palette[i % palette.length];
+          vctx.strokeStyle = "#1E1E1E";
+          vctx.lineWidth = 2;
+          const x = i * (bw + 4) + 2;
+          vctx.fillRect(x, h - val, bw, val);
+          vctx.strokeRect(x, h - val, bw, val);
+        }
+      } else if (vizMode === 1) {
+        // Crayon Wave
+        vctx.beginPath();
+        vctx.lineWidth = 4;
+        vctx.strokeStyle = "#1E1E1E";
+        for (let x = 0; x <= w; x += 8) {
+          const idx = Math.floor((x / w) * data.length);
+          const amp = (data[idx] / 255) * (h * 0.36);
+          const y = h / 2 + Math.sin(x * 0.05 + t * 2) * amp;
+          if (x === 0) vctx.moveTo(x, y); else vctx.lineTo(x, y);
+        }
+        vctx.stroke();
+      } else {
+        // Action Burst Circles
+        for (let i = 0; i < 10; i++) {
+          const r = 4 + (data[i * 2] / 255) * 16;
+          vctx.fillStyle = palette[i % palette.length];
+          vctx.strokeStyle = "#1E1E1E";
+          vctx.lineWidth = 2;
+          const x = (i + 0.5) * (w / 10);
+          const y = h / 2 + Math.cos(t + i) * 10;
+          vctx.beginPath();
+          vctx.arc(x, y, r, 0, Math.PI * 2);
+          vctx.fill();
+          vctx.stroke();
+        }
+      }
+    }
+
+    /* ============================================================
+       10. BUTTON & MODAL EVENTS
+    ============================================================ */
+    document.getElementById("tabVibes").addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, "⚡");
+      activeKey = "vibes"; localStorage.setItem("umme_active_pl", "vibes");
+      updateTabsUI(); loadTrack(0, false);
+    });
+    document.getElementById("tabDua").addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, "🌙");
+      activeKey = "dua"; localStorage.setItem("umme_active_pl", "dua");
+      updateTabsUI(); loadTrack(0, false);
+    });
+    document.getElementById("mascotSticker").addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, "OH YEAH!");
+      showToast("Chocobi time! Let's vibe! 🖍️");
+    });
+    document.getElementById("playPauseBtn").addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, isPlaying ? "⏸" : "▶");
+      if (isPlaying) pauseAll(); else playCurrent();
+    });
+    document.getElementById("nextBtn").addEventListener("click", (e) => { spawnBurst(e.clientX, e.clientY); nextTrack(); });
+    document.getElementById("prevBtn").addEventListener("click", (e) => { spawnBurst(e.clientX, e.clientY); prevTrack(); });
+
+    document.getElementById("shuffleBtn").addEventListener("click", (e) => {
+      isShuffle = !isShuffle;
+      e.currentTarget.style.background = isShuffle ? "var(--primary)" : "#FFFFFF";
+      showToast(isShuffle ? "Shuffle ON 🔀" : "Shuffle OFF");
+    });
+    document.getElementById("repeatBtn").addEventListener("click", (e) => {
+      repeatMode = repeatMode === "all" ? "one" : repeatMode === "one" ? "off" : "all";
+      document.getElementById("repeatDot").classList.toggle("hidden", repeatMode !== "one");
+      e.currentTarget.style.background = repeatMode === "off" ? "#FFFFFF" : "var(--accent)";
+      showToast(`Repeat: ${repeatMode.toUpperCase()}`);
+    });
+    document.getElementById("slowedBtn").addEventListener("click", (e) => {
+      isSlowed = !isSlowed;
+      audio.playbackRate = isSlowed ? 0.85 : 1.0;
+      document.getElementById("slowedPill").classList.toggle("hidden", !isSlowed);
+      e.currentTarget.style.background = isSlowed ? "var(--secondary)" : "#FFFFFF";
+      e.currentTarget.style.color = isSlowed ? "#FFFFFF" : "#1E1E1E";
+      showToast(isSlowed ? "Slowed + Chill 0.85x ON 🐌" : "Normal Speed 1.0x");
+    });
+    document.getElementById("vizModeBtn").addEventListener("click", () => {
+      vizMode = (vizMode + 1) % 3;
+      document.getElementById("vizModeBtn").textContent = VIZ_MODES[vizMode];
+    });
+    document.getElementById("modeToggleBtn").addEventListener("click", (e) => {
+      isShiroMode = !isShiroMode;
+      document.body.classList.toggle("shiro-mode", isShiroMode);
+      document.getElementById("modeLabel").textContent = isShiroMode ? "SHIRO" : "ACTION";
+      spawnBurst(e.clientX, e.clientY, isShiroMode ? "WOOF! 🐾" : "BOOM!");
+      showToast(isShiroMode ? "Shiro Sleep Mode ☁️" : "Action Bastard Mode ⚡");
+    });
+
+    const openM = (id) => document.getElementById(id).classList.remove("hidden");
+    const closeM = (id) => document.getElementById(id).classList.add("hidden");
+    document.getElementById("audioLabBtn").addEventListener("click", () => openM("audioLabModal"));
+    document.getElementById("addTrackBtn").addEventListener("click", () => openM("addTrackModal"));
+    document.getElementById("installBtn").addEventListener("click", () => openM("installModal"));
+    document.getElementById("editTitleBtn").addEventListener("click", () => {
+      document.getElementById("customTitleInput").value = document.getElementById("appTitleDisplay").textContent;
+      openM("titleModal");
+    });
+    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeM(b.getAttribute("data-close"))));
+
+    document.getElementById("saveTitleBtn").addEventListener("click", () => {
+      const val = document.getElementById("customTitleInput").value.trim() || "UMME'S PLAYBOX 🖍️";
+      localStorage.setItem("umme_app_title", val);
+      document.getElementById("appTitleDisplay").textContent = val;
+      closeM("titleModal");
+      showToast("Title updated! 🖍️");
+    });
+
+    document.getElementById("saveTrackBtn").addEventListener("click", () => {
+      const title = document.getElementById("newTitleInput").value.trim();
+      const artist = document.getElementById("newArtistInput").value.trim() || "Umme's Pick";
+      if (!title) return showToast("Enter a song title!");
+      playlists[activeKey].tracks.push({ id: "c_" + Date.now(), title, artist });
+      persistPlaylists(); updateTabsUI(); renderList();
+      document.getElementById("newTitleInput").value = "";
+      document.getElementById("newArtistInput").value = "";
+      closeM("addTrackModal");
+      showToast(`Added "${title}"! 🎉`);
+    });
+
+    // EQ
+    document.querySelectorAll(".eq-band").forEach((s) => {
+      s.addEventListener("input", () => {
+        const b = +s.getAttribute("data-band");
+        const v = +s.value;
+        document.getElementById(`eqVal${b}`).textContent = v > 0 ? `+${v}` : `${v}`;
+        if (eqFilters[b]) eqFilters[b].gain.value = v;
+      });
+    });
+    document.getElementById("eqResetBtn").addEventListener("click", () => {
+      document.querySelectorAll(".eq-band").forEach((s, i) => {
+        s.value = 0; document.getElementById(`eqVal${i}`).textContent = "0";
+        if (eqFilters[i]) eqFilters[i].gain.value = 0;
+      });
+      showToast("EQ Reset to Flat!");
+    });
+
+    // Sleep Timer
+    document.querySelectorAll(".sleep-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-sleep");
+        clearInterval(sleepTimer); sleepEndTime = null;
+        const pill = document.getElementById("sleepPill");
+        if (val === "off") {
+          pill.classList.add("hidden"); showToast("Sleep timer off");
+        } else {
+          const mins = +val;
+          sleepEndTime = Date.now() + mins * 60000;
+          pill.textContent = `⏱ ${mins}m`;
+          pill.classList.remove("hidden");
+          sleepTimer = setInterval(() => {
+            const left = Math.max(0, Math.floor((sleepEndTime - Date.now()) / 1000));
+            if (left <= 0) { clearInterval(sleepTimer); pauseAll(); pill.classList.add("hidden"); showToast("Sleep timer stopped music 🌙"); }
+            else pill.textContent = `⏱ ${fmtTime(left)}`;
+          }, 1000);
+          showToast(`Sleep timer: ${mins} mins`);
+        }
+        closeM("audioLabModal");
+      });
+    });
+
+    /* ============================================================
+       11. BOOT
+    ============================================================ */
+    function initCustomAppIcon() {
+      const iconSVG = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+          <!-- Canary Yellow Rounded Comic Base -->
+          <rect x="6" y="6" width="168" height="168" rx="38" fill="#FFE02E" stroke="#111111" stroke-width="10"/>
+          <!-- Subtle Halftone Comic Dots -->
+          <g fill="#111111" opacity="0.12">
+            <circle cx="28" cy="28" r="3"/><circle cx="48" cy="24" r="3"/><circle cx="132" cy="24" r="3"/><circle cx="152" cy="28" r="3"/>
+            <circle cx="24" cy="48" r="3"/><circle cx="156" cy="48" r="3"/>
+            <circle cx="24" cy="132" r="3"/><circle cx="156" cy="132" r="3"/>
+            <circle cx="28" cy="152" r="3"/><circle cx="48" cy="156" r="3"/><circle cx="132" cy="156" r="3"/><circle cx="152" cy="152" r="3"/>
+          </g>
+          <!-- Comic Vinyl Hard Offset Shadow -->
+          <circle cx="94" cy="96" r="56" fill="#111111"/>
+          <!-- Spinning Dark Vinyl Record -->
+          <circle cx="88" cy="90" r="56" fill="#1F1F1F" stroke="#111111" stroke-width="7"/>
+          <circle cx="88" cy="90" r="46" fill="none" stroke="#363636" stroke-width="2.5"/>
+          <circle cx="88" cy="90" r="37" fill="none" stroke="#363636" stroke-width="2.5"/>
+          <!-- Red / Yellow Center Label -->
+          <circle cx="88" cy="90" r="24" fill="#FF3B30" stroke="#111111" stroke-width="5"/>
+          <circle cx="88" cy="90" r="14" fill="#FFE02E" stroke="#111111" stroke-width="4"/>
+          <circle cx="88" cy="90" r="4.5" fill="#111111"/>
+          <!-- Vinyl Gloss Shine -->
+          <path d="M52 62 A46 46 0 0 1 78 46" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+          <!-- Mint & Pink Chocobi-Style 6-Point Star Sticker -->
+          <g transform="translate(132, 46) rotate(12)">
+            <polygon points="0,-28 8,-10 26,-14 14,0 26,14 8,10 0,28 -8,10 -26,14 -14,0 -26,-14 -8,-10" fill="#4CD964" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="9" fill="#FFAFCC" stroke="#111111" stroke-width="3.5"/>
+            <circle cx="-2.5" cy="-2" r="2.2" fill="#FFFFFF"/>
+          </g>
+          <!-- Bold Floating Comic Music Notes -->
+          <g transform="translate(30, 128) rotate(-14)">
+            <path d="M0 24 L0 0 L18 -6 L18 18" fill="none" stroke="#111111" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="-5" cy="24" r="6.5" fill="#00B4D8" stroke="#111111" stroke-width="3.5"/>
+            <circle cx="13" cy="18" r="6.5" fill="#00B4D8" stroke="#111111" stroke-width="3.5"/>
+          </g>
+          <!-- Cheeky Sparkle -->
+          <path d="M40 36 L43 45 L52 48 L43 51 L40 60 L37 51 L28 48 L37 45 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      `.trim();
+
+      const svgDataUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSVG);
+      const faviconEl = document.getElementById("favicon");
+      const appleTouchEl = document.getElementById("appleTouchIcon");
+      const previewEl = document.getElementById("iconPreviewImg");
+
+      if (faviconEl) faviconEl.href = svgDataUri;
+      if (appleTouchEl) appleTouchEl.href = svgDataUri;
+      if (previewEl) previewEl.src = svgDataUri;
+
+      // Render SVG to offscreen 180x180 PNG canvas for iOS Safari apple-touch-icon compatibility
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = 180;
+          c.height = 180;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, 180, 180);
+          const pngUri = c.toDataURL("image/png");
+          if (appleTouchEl) appleTouchEl.href = pngUri;
+          if (previewEl) previewEl.src = pngUri;
+        } catch (err) {
+          // Fallback remains the SVG data URI
+        }
+      };
+      img.src = svgDataUri;
+    }
+
+    window.addEventListener("load", async () => {
+      initCustomAppIcon();
+      const savedTitle = localStorage.getItem("umme_app_title");
+      if (savedTitle) document.getElementById("appTitleDisplay").textContent = savedTitle;
+      await openDB();
+      savedIds = await getAllSavedIds();
+      updateTabsUI();
+      resizeViz();
+      await loadTrack(0, false);
+      drawViz();
+    });
+  </script>
+</body>
+</html>
